@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ayli Birthday — an interactive birthday experience created with love by Hoomehr.">
+  <meta name="theme-color" content="#687280">
+  <title>Ayli Birthday</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/Script.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#experience">Skip to the birthday experience</a>
+
+  <header class="site-header">
+    <a class="site-header__brand" href="#entrance" data-action="step" data-target="entrance">
+      Ayli <span class="site-header__brand-accent">Birthday</span>
+    </a>
+  </header>
+
+  <!-- ============================================================
+       EXPERIENCE ROOT
+       data-step mirrors the active section (1..5) and is the single
+       source of truth read by CSS. Section order here is the step order.
+       ============================================================ -->
+  <main id="experience" class="experience" data-step="1" tabindex="-1">
+
+    <!-- ========================= Section 1 · Entrance ========================= -->
+    <section id="entrance" class="section section--entrance is-active" data-section="entrance"
+             aria-labelledby="entrance-title">
+      <p class="section__eyebrow">For Ayli</p>
+
+      <h1 id="entrance-title" class="section__title" tabindex="-1">Happy Birthday, Ayli</h1>
+
+      <p class="section__heart" aria-hidden="true">
+        <svg class="heart" viewBox="0 0 24 24" width="24" height="24" fill="none"
+             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+             focusable="false">
+          <path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9C19.5 15.8 12 20.5 12 20.5Z"/>
+        </svg>
+      </p>
+
+      <figure class="section__mascot" data-media>
+        <img class="section__mascot-image"
+             src="assets/pandas/aili-birthday-panda-entrance.png"
+             alt="Panda mascot wearing a party hat and holding an outline heart"
+             width="480" height="480" data-fallback>
+      </figure>
+
+      <button class="btn btn--primary" type="button" data-action="enter">Enter the Magic</button>
+
+      <p class="section__note">A tailored digital journey created by Hoomehr</p>
+    </section>
+
+    <!-- ========================= Section 2 · Surprise ========================= -->
+    <!-- States on .gift[data-state]: idle -> opening -> revealed (never returns to idle except Restart) -->
+    <section id="surprise" class="section section--surprise" data-section="surprise"
+             aria-labelledby="surprise-title" hidden inert>
+      <p class="section__eyebrow">The Surprise</p>
+
+      <h2 id="surprise-title" class="section__title" tabindex="-1">Unwrap the Magic</h2>
+
+      <div class="gift" data-state="idle">
+        <button class="gift__button" type="button" data-action="open-gift"
+                aria-expanded="false" aria-controls="surprise-reveal">
+          <span class="gift__media" data-media>
+            <img class="gift__image section__mascot-image"
+                 src="assets/pandas/aili-birthday-panda-surprise.png"
+                 alt="Panda mascot popping out of a wrapped gift box"
+                 width="480" height="480" data-fallback>
+          </span>
+          <span class="gift__label">Open the Gift</span>
+        </button>
+
+        <div id="surprise-reveal" class="surprise__reveal" hidden>
+          <p class="surprise__message">Ayli's special day</p>
+        </div>
+      </div>
+
+      <p class="section__hint">Tap the gift to reveal your surprise.</p>
+
+      <button class="btn btn--primary" type="button" data-action="next">Continue to Memories</button>
+    </section>
+
+    <!-- ========================= Section 3 · Memories ========================= -->
+    <!-- Adding a card later = copy one <li class="gallery__item"> block. No JS change needed. -->
+    <section id="memories" class="section section--memories" data-section="memories"
+             aria-labelledby="memories-title" hidden inert>
+      <p class="section__eyebrow">The Moments</p>
+
+      <h2 id="memories-title" class="section__title" tabindex="-1">Cherished Memories</h2>
+
+      <p class="section__note">Photographs will be added soon.</p>
+
+      <ul class="gallery" role="list">
+
+        <li class="gallery__item">
+          <figure class="memory-card" data-memory-index="1">
+            <div class="memory-card__media" data-media>
+              <img class="memory-card__image"
+                   src="assets/images/aili-birthday-memory-01.jpg"
+                   alt="Placeholder for the memory card titled Memory Time — no photograph has been added yet"
+                   width="640" height="480" loading="lazy" decoding="async" data-fallback>
+            </div>
+            <figcaption class="memory-card__caption">Memory Time</figcaption>
+          </figure>
+        </li>
+
+        <li class="gallery__item">
+          <figure class="memory-card" data-memory-index="2">
+            <div class="memory-card__media" data-media>
+              <img class="memory-card__image"
+                   src="assets/images/aili-birthday-memory-02.jpg"
+                   alt="Placeholder for the memory card titled Laughter &amp; Joy — no photograph has been added yet"
+                   width="640" height="480" loading="lazy" decoding="async" data-fallback>
+            </div>
+            <figcaption class="memory-card__caption">Laughter &amp; Joy</figcaption>
+          </figure>
+        </li>
+
+        <li class="gallery__item">
+          <figure class="memory-card" data-memory-index="3">
+            <div class="memory-card__media" data-media>
+              <img class="memory-card__image"
+                   src="assets/images/aili-birthday-memory-03.jpg"
+                   alt="Placeholder for the memory card titled Warmest Days — no photograph has been added yet"
+                   width="640" height="480" loading="lazy" decoding="async" data-fallback>
+            </div>
+            <figcaption class="memory-card__caption">Warmest Days</figcaption>
+          </figure>
+        </li>
+
+        <li class="gallery__item">
+          <figure class="memory-card" data-memory-index="4">
+            <div class="memory-card__media" data-media>
+              <img class="memory-card__image"
+                   src="assets/images/aili-birthday-memory-04.jpg"
+                   alt="Placeholder for the memory card titled Beautiful Moments — no photograph has been added yet"
+                   width="640" height="480" loading="lazy" decoding="async" data-fallback>
+            </div>
+            <figcaption class="memory-card__caption">Beautiful Moments</figcaption>
+          </figure>
+        </li>
+
+      </ul>
+
+      <button class="btn btn--primary" type="button" data-action="next">Continue to the Letter</button>
+    </section>
+
+    <!-- ========================= Section 4 · Birthday Letter ========================= -->
+    <!-- States on .letter-panel[data-state]: closed <-> open.
+         The letter text lives here in the HTML on purpose — edit it freely, no JS involved. -->
+    <section id="letter" class="section section--letter" data-section="letter"
+             aria-labelledby="letter-title" hidden inert>
+      <p class="section__eyebrow">The Letter</p>
+
+      <h2 id="letter-title" class="section__title" tabindex="-1">A Message for Ayli</h2>
+
+      <div class="letter-panel" data-state="closed">
+        <button class="envelope" type="button" data-action="toggle-letter"
+                aria-expanded="false" aria-controls="letter-body">
+          <span class="envelope__media" data-media>
+            <img class="envelope__image section__mascot-image"
+                 src="assets/pandas/aili-birthday-panda-letter.png"
+                 alt="Panda mascot holding a sealed envelope with an outline heart"
+                 width="480" height="480" data-fallback>
+          </span>
+          <span class="envelope__label" data-envelope-label>Open the Letter</span>
+        </button>
+
+        <div id="letter-body" class="letter" tabindex="-1" hidden>
+          <p class="letter__greeting">Dear Ayli,</p>
+          <p class="letter__paragraph">May this year bring you as much joy as you bring to everyone around you... Happy Birthday!</p>
+          <p class="letter__closing">Wishing you the best,</p>
+          <p class="letter__signature">Hoomehr</p>
+        </div>
+      </div>
+
+      <button class="btn btn--primary" type="button" data-action="next">Continue to the Celebration</button>
+    </section>
+
+    <!-- ========================= Section 5 · Finale ========================= -->
+    <!-- States: each .candle is lit (aria-pressed="true") -> blown (is-blown, aria-pressed="false").
+         Section gets .is-celebrating and #finale-message becomes visible when the last candle goes out. -->
+    <section id="finale" class="section section--finale" data-section="finale"
+             aria-labelledby="finale-title" hidden inert>
+      <p class="section__eyebrow">The Celebration</p>
+
+      <h2 id="finale-title" class="section__title" tabindex="-1">Make a Wish, Ayli!</h2>
+
+      <figure class="section__mascot section__mascot--finale" data-media>
+        <img class="section__mascot-image"
+             src="assets/pandas/aili-birthday-panda-finale.png"
+             alt="Panda mascot wearing a party hat, celebrating Ayli’s birthday"
+             width="480" height="480" data-fallback>
+      </figure>
+
+      <div class="cake" data-cake>
+        <div class="cake__candles" role="group" aria-label="Birthday candles">
+          <button class="candle" type="button" data-action="blow-candle" data-candle-index="1"
+                  aria-pressed="true" aria-label="Candle 1 of 6 — lit">
+            <span class="candle__flame" aria-hidden="true"></span>
+            <span class="candle__body" aria-hidden="true"></span>
+          </button>
+          <button class="candle" type="button" data-action="blow-candle" data-candle-index="2"
+                  aria-pressed="true" aria-label="Candle 2 of 6 — lit">
+            <span class="candle__flame" aria-hidden="true"></span>
+            <span class="candle__body" aria-hidden="true"></span>
+          </button>
+          <button class="candle" type="button" data-action="blow-candle" data-candle-index="3"
+                  aria-pressed="true" aria-label="Candle 3 of 6 — lit">
+            <span class="candle__flame" aria-hidden="true"></span>
+            <span class="candle__body" aria-hidden="true"></span>
+          </button>
+          <button class="candle" type="button" data-action="blow-candle" data-candle-index="4"
+                  aria-pressed="true" aria-label="Candle 4 of 6 — lit">
+            <span class="candle__flame" aria-hidden="true"></span>
+            <span class="candle__body" aria-hidden="true"></span>
+          </button>
+          <button class="candle" type="button" data-action="blow-candle" data-candle-index="5"
+                  aria-pressed="true" aria-label="Candle 5 of 6 — lit">
+            <span class="candle__flame" aria-hidden="true"></span>
+            <span class="candle__body" aria-hidden="true"></span>
+          </button>
+          <button class="candle" type="button" data-action="blow-candle" data-candle-index="6"
+                  aria-pressed="true" aria-label="Candle 6 of 6 — lit">
+            <span class="candle__flame" aria-hidden="true"></span>
+            <span class="candle__body" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="cake__body" aria-hidden="true">
+          <p class="cake__initial">A</p>
+        </div>
+      </div>
+
+      <p class="section__hint">Blow out all six candles to finish the celebration.</p>
+
+      <!-- Visual counter only. Screen readers get the same information from the live region. -->
+      <p class="finale__status" data-candle-status aria-hidden="true">6 of 6 candles lit</p>
+
+      <p id="finale-message" class="finale__message" tabindex="-1" hidden>
+        <span class="finale__heart" aria-hidden="true">
+          <svg class="heart" viewBox="0 0 24 24" width="24" height="24" fill="none"
+               stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+               focusable="false">
+            <path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9C19.5 15.8 12 20.5 12 20.5Z"/>
+          </svg>
+        </span>
+        Happy Birthday, Ayli!
+      </p>
+
+      <button class="btn" type="button" data-action="restart">Start Over</button>
+    </section>
+
+  </main>
+
+  <!-- ========================= Step navigation (fixed across all sections) ========================= -->
+  <nav class="experience-nav" aria-label="Birthday experience steps">
+    <button class="nav__btn nav__btn--prev" type="button" data-action="prev">Previous</button>
+
+    <ol class="nav__steps" role="list">
+      <li class="nav__item">
+        <button class="nav__step" type="button" data-action="step" data-target="entrance"
+                aria-label="Entrance — step 1 of 5" aria-current="step">
+          <span class="nav__step-dot" aria-hidden="true"></span>
+          <span class="nav__step-label">Entrance</span>
+        </button>
+      </li>
+      <li class="nav__item">
+        <button class="nav__step" type="button" data-action="step" data-target="surprise"
+                aria-label="Surprise — step 2 of 5">
+          <span class="nav__step-dot" aria-hidden="true"></span>
+          <span class="nav__step-label">Surprise</span>
+        </button>
+      </li>
+      <li class="nav__item">
+        <button class="nav__step" type="button" data-action="step" data-target="memories"
+                aria-label="Memories — step 3 of 5">
+          <span class="nav__step-dot" aria-hidden="true"></span>
+          <span class="nav__step-label">Memories</span>
+        </button>
+      </li>
+      <li class="nav__item">
+        <button class="nav__step" type="button" data-action="step" data-target="letter"
+                aria-label="Letter — step 4 of 5">
+          <span class="nav__step-dot" aria-hidden="true"></span>
+          <span class="nav__step-label">Letter</span>
+        </button>
+      </li>
+      <li class="nav__item">
+        <button class="nav__step" type="button" data-action="step" data-target="finale"
+                aria-label="Finale — step 5 of 5">
+          <span class="nav__step-dot" aria-hidden="true"></span>
+          <span class="nav__step-label">Finale</span>
+        </button>
+      </li>
+    </ol>
+
+    <button class="nav__btn nav__btn--next" type="button" data-action="next">Next</button>
+  </nav>
+
+  <footer class="site-footer">
+    <p class="site-footer__brand">Ayli Birthday</p>
+    <p class="site-footer__credit">Created with love by Hoomehr</p>
+  </footer>
+
+  <!-- Screen-reader announcements for navigation and reveals. MUST be visually hidden by CSS. -->
+  <div id="live-region" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <p class="noscript">This birthday experience needs JavaScript to move between its five sections.</p>
+  </noscript>
+
+</body>
+</html>
